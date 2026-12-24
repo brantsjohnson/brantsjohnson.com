@@ -63,7 +63,7 @@ function unique(paths: string[]): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const path of paths) {
-    if (!path.startsWith("/") || path.startsWith("/admin") || path.startsWith("/api") || path.startsWith("/chat") || path === "/hi") continue;
+    if (!path.startsWith("/") || path.startsWith("/admin") || path.startsWith("/api") || path.startsWith("/chat") || path === "/hi" || path === "/family") continue;
     if (seen.has(path)) continue;
     seen.add(path);
     out.push(path);
