@@ -21,7 +21,7 @@ const ARCHIVE_LINKS: ArchiveLink[] = [
   {
     title: "Family Photos",
     description: "Browse 4,224 digitized family photos throughout the years",
-    href: "https://photos.app.goo.gl/B6Jr66ncZk3YWqdB8",
+    href: "https://photos.app.goo.gl/3ZtMWgx99tZudEmS6",
   },
   {
     title: "Home Videos",
