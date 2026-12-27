@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { imagePages, imageSitemapXml, pageEntries } from "./sitemap-data";
+import { imagePages, imageSitemapXml, pageEntries, pageUrl } from "./sitemap-data";
 
 const pages = pageEntries([
   { slug: "sample-note", written: "2026-01-15" },
@@ -27,6 +27,13 @@ test("the page list is unique and leaves private pages out", () => {
   assert.ok(paths.includes("/writing/sample-note"));
   assert.equal(paths.includes("/hi"), false);
   assert.equal(paths.some((path) => path.startsWith("/admin") || path.startsWith("/chat")), false);
+});
+
+test("the homepage address has no trailing slash, and other pages keep their path", () => {
+  assert.equal(pageUrl("https://www.brantsjohnson.com", "/"), "https://www.brantsjohnson.com");
+  assert.equal(pageUrl("https://www.brantsjohnson.com/", "/"), "https://www.brantsjohnson.com");
+  assert.equal(pageUrl("https://www.brantsjohnson.com", "/about"), "https://www.brantsjohnson.com/about");
+  assert.equal(pages.every((entry) => entry.path === "/" || !entry.path.endsWith("/")), true);
 });
 
 test("a date is kept only when the content has one", () => {
@@ -57,7 +64,7 @@ test("photographs are filed under the page that shows them", () => {
 test("the image file is real XML and names the home portrait", () => {
   const xml = imageSitemapXml("https://www.brantsjohnson.com", images);
   assert.match(xml, /xmlns:image="http:\/\/www.google.com\/schemas\/sitemap-image\/1.1"/);
-  assert.match(xml, /<loc>https:\/\/www.brantsjohnson.com\/<\/loc>[\s\S]*brant-s-johnson\.jpg/);
+  assert.match(xml, /<loc>https:\/\/www.brantsjohnson.com<\/loc>[\s\S]*brant-s-johnson\.jpg/);
   assert.doesNotMatch(xml, /<loc>https:\/\/www.brantsjohnson.com\/about<\/loc>[\s\S]*brant-s-johnson\.jpg/);
   assert.match(xml, /<video:player_loc>https:\/\/www.youtube-nocookie.com\/embed\/qhj9oJrPxfg\?start=1594<\/video:player_loc>/);
 });

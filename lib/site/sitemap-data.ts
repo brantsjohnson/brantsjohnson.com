@@ -232,6 +232,15 @@ function escapeXml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+// THIS SECTION DOES: the full address of one public page. Next.js writes
+// the homepage canonical as the site origin with no trailing slash, so
+// search files use that same homepage address. Other pages keep their
+// path and also have no trailing slash.
+export function pageUrl(origin: string, path: string): string {
+  const root = origin.replace(/\/$/, "");
+  return path === "/" ? root : `${root}${path}`;
+}
+
 function absolute(origin: string, path: string): string {
   if (path.startsWith("https://")) return path;
   return `${origin}${path}`;
@@ -267,7 +276,7 @@ ${media}${published}
         })
         .join("\n");
       return `  <url>
-    <loc>${escapeXml(absolute(origin, page.path))}</loc>
+    <loc>${escapeXml(pageUrl(origin, page.path))}</loc>
 ${[images, videos].filter(Boolean).join("\n")}
   </url>`;
     })

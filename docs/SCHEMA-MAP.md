@@ -37,6 +37,7 @@ The rows above are the starter-kit draft. These rows name what this repository a
 | Route | What it is | Shown when |
 |---|---|---|
 | `/` | Home | Always |
+| `lib/site/home-jsonld.ts` | Homepage WebSite record | Search tools. url matches the homepage canonical. `@id` stays `https://www.brantsjohnson.com/#website`. |
 | `/work` | Intro, Bridger, then the experience timeline | Always |
 | `/work/crew` | Fuller Crew case study: debit-card program, manufacturing, brand, modeled research, app-design gallery | Always. App-design gallery renders when `appDesignGallery.photos` has files |
 | `Story.bullets` / `Story.modeled` | Optional lists on a detail section | Rendered only when the section supplies items. Other work/event/community pages omit them |

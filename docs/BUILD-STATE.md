@@ -1,6 +1,6 @@
 # BUILD-STATE
 
-Status: Nine on-site Crew articles were replaced with Brant's 2026-11-06 final copy (titles, deks, and bodies verbatim). Addresses are kebab-case slugs from those titles, for example `/writing/designing-crews-metal-card`. Release dates stay. Crew page links that already pointed at those posts use the final titles and new addresses. Positioning is unchanged. Not merged. Not deployed to the production domain. Engineering VP is the merge gate. A pull request is not a launch. GitHub Actions is off, so the gates below were run locally.
+Status: Homepage search addresses now match. Next.js already writes the homepage canonical and og:url as `https://www.brantsjohnson.com` with no trailing slash. The sitemap root, the image sitemap homepage, and the WebSite JSON-LD url now use that same address. JSON-LD `@id` values stay `https://www.brantsjohnson.com/#website` and `https://www.brantsjohnson.com/#brant`. Other routes still have no trailing slash. `trailingSlash` stays off. Not merged. Not deployed. A pull request is not a launch. GitHub Actions is off, so the gates below were run locally.
 
 ## What this build is
 
@@ -12,15 +12,15 @@ Home leads with "Good things deserve to happen." Intro and Bridger sit together 
 
 ## Checks
 
-Recorded on `cursor/crew-articles-final-7a6f` after branching from `origin/main` (includes merged PR #18). Exact commit for the run is the current branch head in the pull request. A pull request is not a launch.
+Recorded on `cursor/homepage-url-no-slash-55bb` after branching from `origin/main`. Exact commit for the run is the current branch head in the pull request. A pull request is not a launch.
 
-- `npm test` passed (43 tests), including the nine listed Crew articles at title-based slugs, Crew Read more, and Crew page links using those titles and addresses.
+- `npm test` passed (47 tests), including the homepage URL agreement checks.
 - `npm run typecheck` passed.
 - `npm run lint` passed. Existing `ArticleShelf` `<img>` warnings only.
-- `npm run build` passed. Nine `/writing/<slug>` routes use the title-based slugs. Built HTML on `/articles`, `/work/crew`, and `sitemap.xml` use the new addresses and do not mention the earlier draft slugs. Built article pages show the dek under the title, `$` as a plain dollar, `<em>` italics for book titles, and no `ARTICLE 0X OF 09` numbering.
+- `npm run build` passed. Built homepage HTML emits canonical, og:url, and WebSite.url as `https://www.brantsjohnson.com`. Built `sitemap.xml` and `image-sitemap.xml` use that same homepage loc. Other sitemap locs have no trailing slash. Built HTML has no em dashes. The word "actually" appears only in Brant's existing article copy.
 - `python3 tools/ci/no-stubs` passed.
 - `node tools/ci/no-stubs.mjs` failed on pre-existing `content/about-me.md` lines that mention Marriott School and "business strategy" as corrections, not as public page copy. Same matches exist on `origin/main`. Not changed in this PR.
-- Did not click through a browser in this environment.
+- This change is search metadata, not a visual page change. Built HTML was inspected. No browser click-through.
 - Search engines are still blocked until `SITE_INDEXABLE=true`.
 
 ## Open work

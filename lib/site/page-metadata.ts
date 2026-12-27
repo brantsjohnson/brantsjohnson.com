@@ -55,6 +55,7 @@ export function pageMetadata({ title, description, path, image, article }: PageM
   return {
     title,
     description,
+    // Next.js turns path "/" into the site origin with no trailing slash.
     alternates: { canonical: path },
     openGraph: {
       title,
